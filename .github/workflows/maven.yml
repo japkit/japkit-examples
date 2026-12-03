@@ -1,6 +1,3 @@
-# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
-# For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven
-
 name: Java CI with Maven
 
 on:
@@ -15,22 +12,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # Build with different Java Versions and besides javac also with Eclipse Java Compiler (ecj / jdt). 
+      # Build with javac and with the Eclipse Java Compiler (ecj / jdt).
       matrix:
-        java-version: [17]
-        profiles: ['javac', 'jdt']
-        # Eclispe Compiler version for profile jdt. Must support all given Java versions.
-        ecj-version: ['3.34.0']
+        java-version: [ 21 ]
+        profile: [ 'javac', 'jdt' ]
+        # Eclipse Compiler version for profile jdt. Must support the given Java versions.
+        ecj-version: [ '3.46.0' ]
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up JDK
-      uses: actions/setup-java@v2
+    - uses: actions/checkout@v7
+    - name: Set up JDK ${{ matrix.java-version }}
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ matrix.java-version }}
         distribution: 'temurin'
         cache: maven
     - name: Build with Maven
-      run: mvn -B package -P ${{ matrix.profiles }} -Dmaven.compiler.release=${{ matrix.java-version }} -Decj.version=${{ matrix.ecj-version }} --file pom.xml
-      env:
-        MAVEN_OPTS: "--illegal-access=deny"
+      run: mvn -B verify -P ${{ matrix.profile }} -Dmaven.compiler.release=${{ matrix.java-version }} -Decj.version=${{ matrix.ecj-version }} --file pom.xml
