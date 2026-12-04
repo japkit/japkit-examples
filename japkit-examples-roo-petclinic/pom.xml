@@ -20,7 +20,7 @@
 		<maven.compiler.release>21</maven.compiler.release>
 		<!-- Overrides the version managed by spring-boot-starter-parent; must fit plexus-compiler-eclipse in profile jdt. -->
 		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-		<japkit.version>2.0</japkit.version>
+		<japkit.version>3.0</japkit.version>
 		<m2e.apt.activation>jdt_apt</m2e.apt.activation>
 		<ecj.version>3.46.0</ecj.version>
 		<!-- EL3 and Groovy -->
